@@ -4,18 +4,18 @@
 
 | Source | Attribution | License |
 | --- | --- | --- |
-| [Awesome Copilot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74) | GitHub, Inc. and contributors | [MIT](licenses/awesome-copilot/LICENSE) |
-| [Awesome Copilot archive](https://github.com/github/awesome-copilot/tree/750dff407bae99afda14bae0e83f47824f3f7f98) | GitHub, Inc. and contributors | [MIT](licenses/archive/LICENSE) |
-| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | [MIT](licenses/superpowers/LICENSE) |
-| [Agent Skills](https://github.com/supabase/agent-skills) | Supabase | [MIT](licenses/agent-skills/LICENSE) |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert | [MIT](licenses/ponytail/LICENSE) |
-| [Caveman](https://github.com/JuliusBrussee/caveman) | Julius Brussee | [Apache-2.0](licenses/caveman/LICENSE), [NOTICE](licenses/caveman/NOTICE), [historical MIT](licenses/caveman/LICENSE-MIT) |
-| [I Have ADHD](https://github.com/ayghri/i-have-adhd) | Ayoub Ghriss | [MIT](licenses/i-have-adhd/LICENSE) |
+| [Awesome Copilot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74) | GitHub, Inc. and contributors | [MIT](copilot/.github/toolkit/licenses/awesome-copilot/LICENSE) |
+| [Awesome Copilot archive](https://github.com/github/awesome-copilot/tree/750dff407bae99afda14bae0e83f47824f3f7f98) | GitHub, Inc. and contributors | [MIT](copilot/.github/toolkit/licenses/archive/LICENSE) |
+| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | [MIT](copilot/.github/toolkit/licenses/superpowers/LICENSE) |
+| [Agent Skills](https://github.com/supabase/agent-skills) | Supabase | [MIT](copilot/.github/toolkit/licenses/agent-skills/LICENSE) |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert | [MIT](copilot/.github/toolkit/licenses/ponytail/LICENSE) |
+| [Caveman](https://github.com/JuliusBrussee/caveman) | Julius Brussee | [Apache-2.0](copilot/.github/toolkit/licenses/caveman/LICENSE), [NOTICE](copilot/.github/toolkit/licenses/caveman/NOTICE), [historical MIT](copilot/.github/toolkit/licenses/caveman/LICENSE-MIT) |
+| [I Have ADHD](https://github.com/ayghri/i-have-adhd) | Ayoub Ghriss | [MIT](copilot/.github/toolkit/licenses/i-have-adhd/LICENSE) |
 
-## Scope and adaptations
+## Files and attribution
 
-- Original SKILL.md files and required references are retained. The standalone Caveman skill excludes its optional plugin README with links to sibling modes. Its alias modes, hooks, proxy and engine are unavailable. The upstream NOTICE is preserved in full even where it describes components outside this distribution.
-- I Have ADHD includes upstream Codex UI metadata. The unrelated Gemini configuration is omitted. All copies preserve the upstream wording. Treat the style as a formatting preference only.
-- Awesome Copilot Java naming and the four prompt files come from the historical revision. Spring and generic review excerpts use the newer revision. Instruction headings and bullets are selected verbatim with blank lines between sections. Provider adapters add context and scope. The local core is separate.
-- Generated Copilot prompts use only the upstream Markdown body, dropping historical agent, title, description and tool headers. This avoids preset tool requests. Some prompts retain input placeholders. Optional cross-references in Spring guides to separate project generators and migration skills are informational only.
-- PyYAML is a development dependency, not vendored. No upstream endorsement is implied.
+Each package contains identical [Copilot](copilot/.github/toolkit/licenses/), [Codex](codex/.agents/toolkit/licenses/) or [Claude](claude/.claude/toolkit/licenses/) license files. The links above point to the Copilot copies. Caveman includes the upstream NOTICE and historical MIT text. Only its standalone skill is included. I Have ADHD retains its Codex metadata and original wording.
+
+The Java naming excerpt and four prompts come from the Awesome Copilot archive. Spring and review excerpts use the newer revision. All three packages embed the same local engineering guidance. Copilot prompts omit historical agent and tool headers. The lock records these headers as inactive source metadata.
+
+In the lock, skill directories and shared SHA-256 paths are relative to each package's hidden folder. Import file paths are relative to the repository root. Source hashes cover the original excerpts and prompts. Use LF line endings when comparing text digests.

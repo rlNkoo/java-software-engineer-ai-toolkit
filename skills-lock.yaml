@@ -1,4 +1,9 @@
 {
+  "packages": {
+    "copilot": "copilot/.github",
+    "codex": "codex/.agents",
+    "claude": "claude/.claude"
+  },
   "sources": {
     "awesome-copilot": {
       "repository": "https://github.com/github/awesome-copilot",
@@ -316,8 +321,8 @@
       ]
     }
   ],
-  "imports": {
-    "instructions/java.md": {
+  "imports": [
+    {
       "source": "archive",
       "path": "instructions/java.instructions.md",
       "lines": [
@@ -325,9 +330,15 @@
           42,
           50
         ]
+      ],
+      "source_sha256": "4de4f1be8dbd43ff5b85463d3565f5194d4a62b53d00df819c37f62342649c64",
+      "files": [
+        "copilot/.github/instructions/java.instructions.md",
+        "codex/.agents/toolkit/java.md",
+        "claude/.claude/rules/java.md"
       ]
     },
-    "instructions/springboot.md": {
+    {
       "source": "awesome-copilot",
       "path": "instructions/springboot.instructions.md",
       "lines": [
@@ -339,9 +350,15 @@
           37,
           42
         ]
+      ],
+      "source_sha256": "ad0735e42495eb2b487cecf0fddc4b81687e50cff1812c5ebfdb6d4aa9e832be",
+      "files": [
+        "copilot/.github/instructions/java.instructions.md",
+        "codex/.agents/toolkit/java.md",
+        "claude/.claude/rules/java.md"
       ]
     },
-    "instructions/code-review-generic.md": {
+    {
       "source": "awesome-copilot",
       "path": "instructions/code-review-generic.instructions.md",
       "lines": [
@@ -369,35 +386,65 @@
           203,
           212
         ]
+      ],
+      "source_sha256": "be2894bf48088aa85be9e8d602acd125fc804e3eafe0bc200bfe87f1c76396ea",
+      "files": [
+        "copilot/.github/toolkit/review.md",
+        "codex/.agents/toolkit/review.md",
+        "claude/.claude/toolkit/review.md"
       ]
     },
-    "prompts/java-docs.prompt.md": {
+    {
       "source": "archive",
-      "path": "prompts/java-docs.prompt.md"
+      "path": "prompts/java-docs.prompt.md",
+      "source_sha256": "405c29e4b04dd06a6389aca11133eaccbdce7c73204aec5c21788bba3298de89",
+      "files": [
+        "copilot/.github/prompts/java-docs.prompt.md"
+      ],
+      "original_header": "---\nagent: 'agent'\ntools: ['changes', 'search/codebase', 'edit/editFiles', 'problems']\ndescription: 'Ensure that Java types are documented with Javadoc comments and follow best practices for documentation.'\n---\n",
+      "original_final_newline": true
     },
-    "prompts/java-refactoring-extract-method.prompt.md": {
+    {
       "source": "archive",
-      "path": "prompts/java-refactoring-extract-method.prompt.md"
+      "path": "prompts/java-refactoring-extract-method.prompt.md",
+      "source_sha256": "0757b6142aa3b813569347b830eef4dea6bb5f092c5384187b79b107d938fea6",
+      "files": [
+        "copilot/.github/prompts/java-refactoring-extract-method.prompt.md"
+      ],
+      "original_header": "---\ntitle: 'Refactoring Java Methods with Extract Method'\nagent: 'agent'\ndescription: 'Refactoring using Extract Methods in Java Language'\n---\n",
+      "original_final_newline": false
     },
-    "prompts/java-refactoring-remove-parameter.prompt.md": {
+    {
       "source": "archive",
-      "path": "prompts/java-refactoring-remove-parameter.prompt.md"
+      "path": "prompts/java-refactoring-remove-parameter.prompt.md",
+      "source_sha256": "42dc0612f128fd5d71f29d84fca58cd73260daec02f642b82f22f8e81c079383",
+      "files": [
+        "copilot/.github/prompts/java-refactoring-remove-parameter.prompt.md"
+      ],
+      "original_header": "---\ntitle: 'Refactoring Java Methods with Remove Parameter'\nagent: 'agent'\ndescription: 'Refactoring using Remove Parameter in Java Language'\n---\n",
+      "original_final_newline": false
     },
-    "prompts/create-architectural-decision-record.prompt.md": {
+    {
       "source": "archive",
-      "path": "prompts/create-architectural-decision-record.prompt.md"
+      "path": "prompts/create-architectural-decision-record.prompt.md",
+      "source_sha256": "23180fae690071bcdcfdb177ee13aac56dcf7fe47e43744b8cdf2f9ad432d3c9",
+      "files": [
+        "copilot/.github/prompts/create-architectural-decision-record.prompt.md"
+      ],
+      "original_header": "---\nagent: 'agent'\ndescription: 'Create an Architectural Decision Record (ADR) document for AI-optimized decision documentation.'\ntools: ['changes', 'search/codebase', 'edit/editFiles', 'extensions', 'fetch', 'githubRepo', 'openSimpleBrowser', 'problems', 'runTasks', 'search', 'search/searchResults', 'runCommands/terminalLastCommand', 'runCommands/terminalSelection', 'testFailure', 'usages', 'vscodeAPI']\n---\n",
+      "original_final_newline": true
     }
-  },
-  "sha256": {
-    "licenses/agent-skills/LICENSE": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
-    "licenses/archive/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-    "licenses/awesome-copilot/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-    "licenses/caveman/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "licenses/caveman/LICENSE-MIT": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb",
-    "licenses/caveman/NOTICE": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129",
-    "licenses/i-have-adhd/LICENSE": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c",
-    "licenses/ponytail/LICENSE": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
-    "licenses/superpowers/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+  ],
+  "shared_sha256": {
+    "toolkit/licenses/agent-skills/LICENSE": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
+    "toolkit/licenses/archive/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+    "toolkit/licenses/awesome-copilot/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+    "toolkit/licenses/caveman/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "toolkit/licenses/caveman/LICENSE-MIT": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb",
+    "toolkit/licenses/caveman/NOTICE": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129",
+    "toolkit/licenses/i-have-adhd/LICENSE": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c",
+    "toolkit/licenses/ponytail/LICENSE": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+    "toolkit/licenses/superpowers/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
     "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
     "skills/devops-rollout-plan/SKILL.md": "4895d403e08e9ea4cf59ef06ef843745aa5dd574a1faad83d4140c1f2554b7d4",
     "skills/i-have-adhd/agents/openai.yaml": "2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f",
@@ -511,13 +558,6 @@
     "skills/supabase-postgres-best-practices/references/security-rls-basics.md": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096",
     "skills/supabase-postgres-best-practices/references/security-rls-performance.md": "2e1faeca7d5746e246b1c78f9492fe2a9cfa41c4d7fa1e23c402d58fa18ea014",
     "skills/supabase-postgres-best-practices/SKILL.md": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
-    "skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
-    "prompts/create-architectural-decision-record.prompt.md": "23180fae690071bcdcfdb177ee13aac56dcf7fe47e43744b8cdf2f9ad432d3c9",
-    "prompts/java-docs.prompt.md": "405c29e4b04dd06a6389aca11133eaccbdce7c73204aec5c21788bba3298de89",
-    "prompts/java-refactoring-extract-method.prompt.md": "0757b6142aa3b813569347b830eef4dea6bb5f092c5384187b79b107d938fea6",
-    "prompts/java-refactoring-remove-parameter.prompt.md": "42dc0612f128fd5d71f29d84fca58cd73260daec02f642b82f22f8e81c079383",
-    "instructions/code-review-generic.md": "be2894bf48088aa85be9e8d602acd125fc804e3eafe0bc200bfe87f1c76396ea",
-    "instructions/java.md": "4de4f1be8dbd43ff5b85463d3565f5194d4a62b53d00df819c37f62342649c64",
-    "instructions/springboot.md": "ad0735e42495eb2b487cecf0fddc4b81687e50cff1812c5ebfdb6d4aa9e832be"
+    "skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
   }
 }

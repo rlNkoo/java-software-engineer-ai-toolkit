@@ -1,5 +1,12 @@
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.env
+.cache/
 __pycache__/
 *.py[cod]
-.venv/
-.idea/
-.env
+*.tmp
+*.swp
+*~
