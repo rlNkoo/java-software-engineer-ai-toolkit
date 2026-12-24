@@ -49,33 +49,20 @@
       "source": "awesome-copilot",
       "directory": "skills/java-development",
       "category": "Java",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Plain Java, CI examples use GitHub Actions",
-      "review": "Static",
       "rationale": "Match JDK, wrappers and dependency conventions",
       "required": [
         "references/build-and-dependencies.md",
         "references/modern-java.md",
         "references/quality-and-packaging.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "java-springboot",
       "source": "awesome-copilot",
       "directory": "skills/java-springboot",
       "category": "Spring",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Boot 3/4 only",
-      "review": "Static",
       "rationale": "REST, configuration, messaging and caching",
       "required": [
         "references/aot-and-startup.md",
@@ -83,21 +70,14 @@
         "references/data.md",
         "references/messaging-caching.md",
         "references/rest-api.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "java-hibernate-jpa",
       "source": "awesome-copilot",
       "directory": "skills/java-hibernate-jpa",
       "category": "Data",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Check javax versus jakarta and provider version",
-      "review": "Static",
       "rationale": "Mapping, transactions and N+1 diagnosis",
       "required": [
         "references/associations-and-cascade.md",
@@ -106,21 +86,14 @@
         "references/locking-transactions-caching.md",
         "references/queries-pagination-batching.md",
         "references/tooling-and-versions.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "spring-security",
       "source": "awesome-copilot",
       "directory": "skills/spring-security",
       "category": "Security",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Security 6/7 on Boot 3/4",
-      "review": "Static",
       "rationale": "Filter chains, permissions and CSRF tests",
       "required": [
         "references/actuator-protection.md",
@@ -131,40 +104,26 @@
         "references/password-encoding.md",
         "references/review-checklist.md",
         "references/testing-security.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "java-junit",
       "source": "awesome-copilot",
       "directory": "skills/java-junit",
       "category": "Testing",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "JUnit 5/6 only",
-      "review": "Static",
       "rationale": "Jupiter assertions, Mockito and deterministic fixtures",
       "required": [
         "references/assertj-and-mockito.md",
         "references/build-setup.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "spring-boot-testing",
       "source": "awesome-copilot",
       "directory": "skills/spring-boot-testing",
       "category": "Testing",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Check Boot minor and mock annotations",
-      "review": "Static",
       "rationale": "Select slices and Spring integration boundaries",
       "required": [
         "references/assertj-basics.md",
@@ -182,41 +141,27 @@
         "references/test-slices-overview.md",
         "references/testcontainers-jdbc.md",
         "references/webmvctest.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "java-testcontainers",
       "source": "awesome-copilot",
       "directory": "skills/java-testcontainers",
       "category": "Testing",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Testcontainers 2.x and Jupiter, requires container runtime",
-      "review": "Static",
       "rationale": "Container lifecycle and readiness outside Spring",
       "required": [
         "references/containers-and-waiting.md",
         "references/environment-ci-troubleshooting.md",
         "references/lifecycle-and-reuse.md"
-      ],
-      "default": false
+      ]
     },
     {
       "name": "java-diagnostics",
       "source": "awesome-copilot",
       "directory": "skills/java-diagnostics",
       "category": "JVM",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "JDK flags vary, dumps can expose data",
-      "review": "Static",
       "rationale": "Distinguish CPU, GC, thread and heap problems",
       "required": [
         "references/async-profiler.md",
@@ -227,42 +172,28 @@
         "references/jfr.md",
         "references/native-memory.md",
         "references/thread-dumps.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "java-upgrade",
       "source": "awesome-copilot",
       "directory": "skills/java-upgrade",
       "category": "Migration",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "11 through 25, ignore optional CLI installs",
-      "review": "Static",
       "rationale": "Stage JDK migrations with per-release checks",
       "required": [
         "references/java-11-to-17.md",
         "references/java-17-to-21.md",
         "references/java-21-to-25.md",
         "references/upstream-sources.md"
-      ],
-      "default": false
+      ]
     },
     {
       "name": "security-review",
       "source": "awesome-copilot",
       "directory": "skills/security-review",
       "category": "Review",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Redact every secret, verify advisories independently",
-      "review": "Static",
       "rationale": "Trace trust boundaries and prioritize findings",
       "required": [
         "references/language-patterns.md",
@@ -270,87 +201,52 @@
         "references/secret-patterns.md",
         "references/vuln-categories.md",
         "references/vulnerable-packages.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "devops-rollout-plan",
       "source": "awesome-copilot",
       "directory": "skills/devops-rollout-plan",
       "category": "Delivery",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Planning only, no deployment authority",
-      "review": "Static",
       "rationale": "Specify rollback criteria and health signals",
-      "required": [],
-      "default": false
+      "required": []
     },
     {
       "name": "java-debugging",
       "source": "awesome-copilot",
       "directory": "skills/java-debugging",
       "category": "Debugging",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Local debugging only by default",
-      "review": "Static",
       "rationale": "Reproduce defects and interpret JVM stack traces",
       "required": [
         "references/stack-traces.md"
-      ],
-      "default": true
+      ]
     },
     {
       "name": "refactor-plan",
       "source": "awesome-copilot",
       "directory": "skills/refactor-plan",
       "category": "Planning",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Explicit complex refactors, waits for approval",
-      "review": "Static",
       "rationale": "Sequence cross-file edits and verification",
-      "required": [],
-      "default": false
+      "required": []
     },
     {
       "name": "verification-before-completion",
       "source": "superpowers",
       "directory": "skills/verification-before-completion",
       "category": "Quality",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Run only approved checks",
-      "review": "Static",
       "rationale": "Require fresh evidence for completion claims",
-      "required": [],
-      "default": true
+      "required": []
     },
     {
       "name": "supabase-postgres-best-practices",
       "source": "agent-skills",
       "directory": "skills/supabase-postgres-best-practices",
       "category": "Data",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Check extensions and Postgres version",
-      "review": "Static",
       "rationale": "Target SQL plans, locks, indexes and RLS",
       "required": [
         "CHANGELOG.md",
@@ -388,58 +284,36 @@
         "references/security-privileges.md",
         "references/security-rls-basics.md",
         "references/security-rls-performance.md"
-      ],
-      "default": false
+      ]
     },
     {
       "name": "ponytail",
       "source": "ponytail",
       "directory": "skills/ponytail",
       "category": "Engineering",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Session style, keep required evidence",
-      "review": "Static",
       "rationale": "Prefer reuse and small changes",
-      "required": [],
-      "default": true
+      "required": []
     },
     {
       "name": "caveman",
       "source": "caveman",
       "directory": "skills/caveman",
       "category": "Communication",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Standalone voice only, no aliases or proxy",
-      "review": "Static",
       "rationale": "Offer terse technical answers",
-      "required": [],
-      "default": false
+      "required": []
     },
     {
       "name": "i-have-adhd",
       "source": "i-have-adhd",
       "directory": "skills/i-have-adhd",
       "category": "Communication",
-      "providers": [
-        "copilot",
-        "codex",
-        "claude"
-      ],
       "limitations": "Explicit choice only, no medical inference",
-      "review": "Static",
       "rationale": "Put the next action first",
       "required": [
         "agents/openai.yaml"
-      ],
-      "default": false
+      ]
     }
   ],
   "imports": {

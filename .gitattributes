@@ -2,3 +2,4 @@
 skills/** -text
 licenses/** -text
 prompts/** -text
+dist/** -text

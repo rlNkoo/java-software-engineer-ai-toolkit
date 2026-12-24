@@ -1,7 +1,7 @@
 import io
 import sys
 import subprocess
-import json
+import shutil
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -9,8 +9,8 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from install import install, STATE
-from toolkit import SKILLS, PROVIDERS, PROFILES, LOCK, profile, inventory, render
+from install import install
+from toolkit import ROOT, MANDATORY, SKILLS, PROVIDERS, PROFILES, LOCK, profile, inventory, render
 from validate import links, front
 
 
@@ -22,32 +22,54 @@ class Installation(unittest.TestCase):
         self.enterContext(redirect_stdout(io.StringIO()))
 
     def run_install(self, names=None, provider="codex", **options):
-        install(self.root, provider, names or ["ponytail"], **options)
+        install(self.root, provider, names or MANDATORY, **options)
 
     def test_cli(self):
         script = Path(__file__).resolve().parents[1] / "scripts/install.py"
         command = [sys.executable, "-B", str(script), "--target", str(self.root),
                    "--provider", "copilot", "--profile", "legacy-java"]
         preview = subprocess.run(command + ["--dry-run"], capture_output=True, check=True)
-        self.assertIn(b"Preview copilot 7 skills", preview.stdout)
+        self.assertIn(b"Preview copilot 9 skills", preview.stdout)
         self.assertFalse(self.root.exists())
         subprocess.run(command, capture_output=True, check=True)
         self.assertTrue((self.root / ".github/skills/ponytail/SKILL.md").exists())
 
     def test_matrix(self):
-        for agent in [*PROVIDERS, "all"]:
-            for name in PROFILES:
+        for agent, folder in PROVIDERS.items():
+            for name in (*PROFILES, "full"):
                 with self.subTest(agent=agent, profile=name):
                     target = self.root / agent / name
-                    selected = profile(name)
+                    selected = list(SKILLS) if name == "full" else profile(name)
                     install(target, agent, selected)
                     paths = list(target.rglob("SKILL.md"))
                     self.assertCountEqual([p.parent.name for p in paths], selected)
-                    folder = PROVIDERS["codex" if agent == "all" else agent]
+                    self.assertTrue(MANDATORY <= set(selected))
                     self.assertTrue(all(p.relative_to(target).parts[:2] == (folder, "skills") for p in paths))
-                    for key, file in zip(PROVIDERS, (".github/copilot-instructions.md", "AGENTS.md", "CLAUDE.md")):
-                        self.assertEqual((target / file).exists(), agent in (key, "all"))
-                    self.assertTrue((target / STATE).exists())
+                    self.assertEqual(self.files(target), render(agent, selected))
+
+    @staticmethod
+    def files(root):
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+    def test_copy_into_project(self):
+        for agent, folder in PROVIDERS.items():
+            with self.subTest(agent=agent):
+                target = self.root / agent
+                target.mkdir(parents=True)
+                (target / "pom.xml").write_bytes(b"<project/>")
+                source = ROOT / "dist" / agent
+                self.assertFalse(any(p.is_symlink() for p in source.rglob("*")))
+                shutil.copytree(source, target, dirs_exist_ok=True)
+                copied = self.files(target)
+                self.assertEqual(copied.pop("pom.xml"), b"<project/>")
+                links(copied)
+                self.assertEqual(copied, render(agent, SKILLS))
+                self.assertEqual(self.files(target / folder / "skills"), self.files(ROOT / "skills"))
+                self.assertEqual(self.files(target / folder / "toolkit/licenses"), self.files(ROOT / "licenses"))
+                self.assertEqual(sum(f.endswith("/SKILL.md") for f in copied), 18)
+                self.assertIn({"copilot": ".github/copilot-instructions.md",
+                               "codex": "AGENTS.md", "claude": "CLAUDE.md"}[agent], copied)
+                install(target, agent, SKILLS)
 
     def test_no_dry_run_writes(self):
         self.run_install(dry=True)
@@ -57,12 +79,11 @@ class Installation(unittest.TestCase):
         self.root.mkdir()
         file = self.root / "AGENTS.md"
         file.write_bytes(b"team")
-        with self.assertRaisesRegex(ValueError, "Unmanaged"):
+        with self.assertRaisesRegex(ValueError, "Conflict"):
             self.run_install()
         self.assertEqual(list(self.root.iterdir()), [file])
         self.run_install(keep=True)
         self.assertEqual(file.read_bytes(), b"team")
-        self.assertNotIn(file.name, json.loads((self.root / STATE).read_bytes()))
 
     def test_reinstall_and_edits(self):
         self.run_install()
@@ -71,43 +92,40 @@ class Installation(unittest.TestCase):
         self.run_install()
         self.assertEqual(file.stat().st_mtime_ns, before)
         file.write_bytes(b"changed")
-        with self.assertRaisesRegex(ValueError, "Edited"):
-            self.run_install(sync=True)
+        with self.assertRaisesRegex(ValueError, "Conflict"):
+            self.run_install()
         self.assertEqual(file.read_bytes(), b"changed")
 
-    def test_switch(self):
+    def test_second_provider_refused(self):
         self.run_install()
-        self.run_install(provider="all")
-        with self.assertRaisesRegex(ValueError, "sync"):
+        before = self.files(self.root)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
             self.run_install(provider="claude")
-        self.run_install(provider="claude", sync=True)
-        self.run_install(provider="claude")
-        self.assertEqual(len(list(self.root.rglob("SKILL.md"))), 1)
-        self.assertFalse((self.root / "AGENTS.md").exists())
+        self.assertEqual(before, self.files(self.root))
 
     def test_communication(self):
-        with self.assertRaisesRegex(ValueError, "communication"):
-            self.run_install(["caveman", "i-have-adhd"])
-        self.run_install(["caveman"])
-        self.run_install(["i-have-adhd"], sync=True)
-        self.run_install(["i-have-adhd"])
-        text = next(self.root.rglob("SKILL.md")).read_text("utf8")
-        self.assertNotIn("The reader has ADHD", text)
+        self.run_install()
+        for name in MANDATORY:
+            path = Path("skills") / name / "SKILL.md"
+            self.assertEqual((self.root / ".agents" / path).read_bytes(), (ROOT / path).read_bytes())
+        text = (self.root / ".agents/skills/i-have-adhd/SKILL.md").read_text("utf8")
         self.assertTrue(front(text)["disable-model-invocation"])
 
     def test_unmanaged_duplicate(self):
         path = self.root / ".github/skills/alias/SKILL.md"
         path.parent.mkdir(parents=True)
         path.write_bytes(b"---\nname: ponytail\n---\n")
-        with self.assertRaisesRegex(ValueError, "conflicts"):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
             self.run_install()
 
-    def test_untrusted_record(self):
-        self.run_install()
-        record = self.root / STATE
-        record.write_text('{"../unrelated": "0"}')
-        with self.assertRaisesRegex(ValueError, "Invalid managed"):
-            self.run_install(sync=True)
+    def test_late_conflict_prevents_partial_copy(self):
+        p = self.root / ".agents/toolkit/review.md"
+        p.parent.mkdir(parents=True)
+        p.write_bytes(b"custom review")
+        before = self.files(self.root)
+        with self.assertRaisesRegex(ValueError, "Conflict"):
+            self.run_install()
+        self.assertEqual(before, self.files(self.root))
 
     def test_link_guard(self):
         from install import checked
@@ -128,7 +146,7 @@ class Installation(unittest.TestCase):
         self.assertFalse(set(profile("legacy-java")) & {
             "spring-boot-testing", "java-springboot", "spring-security", "java-testcontainers", "java-junit"})
         with self.assertRaises(ValueError):
-            render("codex", ["ponytail", "ponytail"])
+            render("codex", [*MANDATORY, "ponytail"])
         with patch.dict(SKILLS, {str(i): {} for i in range(21)}):
             with self.assertRaises(ValueError):
                 inventory()

@@ -2,4 +2,4 @@
 
 {core}
 
-For Java changes consult [Java conventions](.java-ai-toolkit/java.md). For reviews consult [review criteria](.java-ai-toolkit/review.md).
+For Java changes consult [Java conventions](.agents/toolkit/java.md). For reviews consult [review criteria](.agents/toolkit/review.md).

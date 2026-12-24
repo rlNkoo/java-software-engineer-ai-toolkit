@@ -1,6 +1,6 @@
 # Third-party notices
 
-[The lock](skills-lock.yaml) records source keys, exact commits, original paths, maintainers, excerpt ranges and SHA-256 digests. The [catalog](README.md#catalog) links to the original directories. The installer distributes applicable license texts under `.java-ai-toolkit/licenses/`. Keep them with redistributed copies.
+[The lock](skills-lock.yaml) records source keys, exact commits, original paths, maintainers, excerpt ranges and SHA-256 digests. Each provider package includes license texts under its own `toolkit/licenses/` directory. Keep them with redistributed copies.
 
 | Source | Attribution | License |
 | --- | --- | --- |
@@ -15,7 +15,7 @@
 ## Scope and adaptations
 
 - Original SKILL.md files and required references are retained. The standalone Caveman skill excludes its optional plugin README with links to sibling modes. Its alias modes, hooks, proxy and engine are unavailable. The upstream NOTICE is preserved in full even where it describes components outside this distribution.
-- I Have ADHD includes upstream Codex UI metadata. The unrelated Gemini configuration is omitted. Rendered copies rephrase the descriptive prefix and opening, and omit the generalized reading assumptions before the rules. The canonical file is unchanged.
+- I Have ADHD includes upstream Codex UI metadata. The unrelated Gemini configuration is omitted. All copies preserve the upstream wording. Treat the style as a formatting preference only.
 - Awesome Copilot Java naming and the four prompt files come from the historical revision. Spring and generic review excerpts use the newer revision. Instruction headings and bullets are selected verbatim with blank lines between sections. Provider adapters add context and scope. The local core is separate.
 - Generated Copilot prompts use only the upstream Markdown body, dropping historical agent, title, description and tool headers. This avoids preset tool requests. Some prompts retain input placeholders. Optional cross-references in Spring guides to separate project generators and migration skills are informational only.
 - PyYAML is a development dependency, not vendored. No upstream endorsement is implied.

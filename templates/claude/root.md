@@ -2,4 +2,4 @@
 
 {core}
 
-For reviews consult [review criteria](.java-ai-toolkit/review.md).
+For reviews consult [review criteria](.claude/toolkit/review.md).
