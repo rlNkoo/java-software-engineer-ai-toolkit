@@ -122,7 +122,7 @@ Match examples to your project's Java, Spring and test library versions. Review 
 
 See the skill documentation for [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [OpenAI Codex](https://developers.openai.com/codex/skills/) and [Claude Code](https://code.claude.com/docs/en/skills).
 
-## Sources and licenses
+## Sources
 
 [Awesome Copilot](https://github.com/github/awesome-copilot) provides the Java, Spring, security review, refactoring and rollout skills, as well as the Copilot prompts. The remaining skills come from the following projects.
 
@@ -135,4 +135,6 @@ See the skill documentation for [GitHub Copilot](https://docs.github.com/en/copi
 | `caveman` | [Julius Brussee](https://github.com/JuliusBrussee/caveman) |
 | `i-have-adhd` | [Ayoub Ghriss](https://github.com/ayghri/i-have-adhd) |
 
-See [third-party notices](THIRD_PARTY_LICENSES.md) for attribution and license details. Keep the included licenses and notices with redistributed copies.
+## License
+
+Original contributions by rlNkoo are licensed under the [MIT License](LICENSE). Third-party skills, prompts and excerpts retain their respective licenses. See [third-party notices](THIRD_PARTY_LICENSES.md) for attribution and license details. Keep the included licenses and notices with redistributed copies.
