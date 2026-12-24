@@ -1,0 +1,649 @@
+{
+  "sources": {
+    "awesome-copilot": {
+      "repository": "https://github.com/github/awesome-copilot",
+      "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "license": "MIT",
+      "maintainer": "GitHub and Awesome Copilot contributors"
+    },
+    "superpowers": {
+      "repository": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "maintainer": "Jesse Vincent"
+    },
+    "agent-skills": {
+      "repository": "https://github.com/supabase/agent-skills",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "license": "MIT",
+      "maintainer": "Supabase"
+    },
+    "ponytail": {
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "maintainer": "Dietrich Gebert"
+    },
+    "caveman": {
+      "repository": "https://github.com/JuliusBrussee/caveman",
+      "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "license": "Apache-2.0",
+      "maintainer": "Julius Brussee"
+    },
+    "i-have-adhd": {
+      "repository": "https://github.com/ayghri/i-have-adhd",
+      "commit": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "license": "MIT",
+      "maintainer": "Ayoub Ghriss"
+    },
+    "archive": {
+      "repository": "https://github.com/github/awesome-copilot",
+      "commit": "750dff407bae99afda14bae0e83f47824f3f7f98",
+      "license": "MIT",
+      "maintainer": "GitHub and Awesome Copilot contributors"
+    }
+  },
+  "skills": [
+    {
+      "name": "java-development",
+      "source": "awesome-copilot",
+      "directory": "skills/java-development",
+      "category": "Java",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Plain Java, CI examples use GitHub Actions",
+      "review": "Static",
+      "rationale": "Match JDK, wrappers and dependency conventions",
+      "required": [
+        "references/build-and-dependencies.md",
+        "references/modern-java.md",
+        "references/quality-and-packaging.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "java-springboot",
+      "source": "awesome-copilot",
+      "directory": "skills/java-springboot",
+      "category": "Spring",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Boot 3/4 only",
+      "review": "Static",
+      "rationale": "REST, configuration, messaging and caching",
+      "required": [
+        "references/aot-and-startup.md",
+        "references/configuration.md",
+        "references/data.md",
+        "references/messaging-caching.md",
+        "references/rest-api.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "java-hibernate-jpa",
+      "source": "awesome-copilot",
+      "directory": "skills/java-hibernate-jpa",
+      "category": "Data",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Check javax versus jakarta and provider version",
+      "review": "Static",
+      "rationale": "Mapping, transactions and N+1 diagnosis",
+      "required": [
+        "references/associations-and-cascade.md",
+        "references/fetching-and-n-plus-one.md",
+        "references/identifiers-and-entity-design.md",
+        "references/locking-transactions-caching.md",
+        "references/queries-pagination-batching.md",
+        "references/tooling-and-versions.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "spring-security",
+      "source": "awesome-copilot",
+      "directory": "skills/spring-security",
+      "category": "Security",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Security 6/7 on Boot 3/4",
+      "review": "Static",
+      "rationale": "Filter chains, permissions and CSRF tests",
+      "required": [
+        "references/actuator-protection.md",
+        "references/csrf-cors-sessions-headers.md",
+        "references/method-security.md",
+        "references/oauth2-resource-server-jwt.md",
+        "references/oidc-login-oauth2-client.md",
+        "references/password-encoding.md",
+        "references/review-checklist.md",
+        "references/testing-security.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "java-junit",
+      "source": "awesome-copilot",
+      "directory": "skills/java-junit",
+      "category": "Testing",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "JUnit 5/6 only",
+      "review": "Static",
+      "rationale": "Jupiter assertions, Mockito and deterministic fixtures",
+      "required": [
+        "references/assertj-and-mockito.md",
+        "references/build-setup.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "spring-boot-testing",
+      "source": "awesome-copilot",
+      "directory": "skills/spring-boot-testing",
+      "category": "Testing",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Check Boot minor and mock annotations",
+      "review": "Static",
+      "rationale": "Select slices and Spring integration boundaries",
+      "required": [
+        "references/assertj-basics.md",
+        "references/assertj-collections.md",
+        "references/context-caching.md",
+        "references/datajpatest.md",
+        "references/failsafe-integration-tests.md",
+        "references/instancio.md",
+        "references/mockitobean.md",
+        "references/mockmvc-classic.md",
+        "references/mockmvc-tester.md",
+        "references/restclienttest.md",
+        "references/resttestclient.md",
+        "references/sb4-migration.md",
+        "references/test-slices-overview.md",
+        "references/testcontainers-jdbc.md",
+        "references/webmvctest.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "java-testcontainers",
+      "source": "awesome-copilot",
+      "directory": "skills/java-testcontainers",
+      "category": "Testing",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Testcontainers 2.x and Jupiter, requires container runtime",
+      "review": "Static",
+      "rationale": "Container lifecycle and readiness outside Spring",
+      "required": [
+        "references/containers-and-waiting.md",
+        "references/environment-ci-troubleshooting.md",
+        "references/lifecycle-and-reuse.md"
+      ],
+      "default": false
+    },
+    {
+      "name": "java-diagnostics",
+      "source": "awesome-copilot",
+      "directory": "skills/java-diagnostics",
+      "category": "JVM",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "JDK flags vary, dumps can expose data",
+      "review": "Static",
+      "rationale": "Distinguish CPU, GC, thread and heap problems",
+      "required": [
+        "references/async-profiler.md",
+        "references/containers.md",
+        "references/gc.md",
+        "references/heap.md",
+        "references/jcmd-basics.md",
+        "references/jfr.md",
+        "references/native-memory.md",
+        "references/thread-dumps.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "java-upgrade",
+      "source": "awesome-copilot",
+      "directory": "skills/java-upgrade",
+      "category": "Migration",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "11 through 25, ignore optional CLI installs",
+      "review": "Static",
+      "rationale": "Stage JDK migrations with per-release checks",
+      "required": [
+        "references/java-11-to-17.md",
+        "references/java-17-to-21.md",
+        "references/java-21-to-25.md",
+        "references/upstream-sources.md"
+      ],
+      "default": false
+    },
+    {
+      "name": "security-review",
+      "source": "awesome-copilot",
+      "directory": "skills/security-review",
+      "category": "Review",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Redact every secret, verify advisories independently",
+      "review": "Static",
+      "rationale": "Trace trust boundaries and prioritize findings",
+      "required": [
+        "references/language-patterns.md",
+        "references/report-format.md",
+        "references/secret-patterns.md",
+        "references/vuln-categories.md",
+        "references/vulnerable-packages.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "devops-rollout-plan",
+      "source": "awesome-copilot",
+      "directory": "skills/devops-rollout-plan",
+      "category": "Delivery",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Planning only, no deployment authority",
+      "review": "Static",
+      "rationale": "Specify rollback criteria and health signals",
+      "required": [],
+      "default": false
+    },
+    {
+      "name": "java-debugging",
+      "source": "awesome-copilot",
+      "directory": "skills/java-debugging",
+      "category": "Debugging",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Local debugging only by default",
+      "review": "Static",
+      "rationale": "Reproduce defects and interpret JVM stack traces",
+      "required": [
+        "references/stack-traces.md"
+      ],
+      "default": true
+    },
+    {
+      "name": "refactor-plan",
+      "source": "awesome-copilot",
+      "directory": "skills/refactor-plan",
+      "category": "Planning",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Explicit complex refactors, waits for approval",
+      "review": "Static",
+      "rationale": "Sequence cross-file edits and verification",
+      "required": [],
+      "default": false
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "superpowers",
+      "directory": "skills/verification-before-completion",
+      "category": "Quality",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Run only approved checks",
+      "review": "Static",
+      "rationale": "Require fresh evidence for completion claims",
+      "required": [],
+      "default": true
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "source": "agent-skills",
+      "directory": "skills/supabase-postgres-best-practices",
+      "category": "Data",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Check extensions and Postgres version",
+      "review": "Static",
+      "rationale": "Target SQL plans, locks, indexes and RLS",
+      "required": [
+        "CHANGELOG.md",
+        "references/_contributing.md",
+        "references/_sections.md",
+        "references/_template.md",
+        "references/advanced-full-text-search.md",
+        "references/advanced-jsonb-indexing.md",
+        "references/conn-idle-timeout.md",
+        "references/conn-limits.md",
+        "references/conn-pooling.md",
+        "references/conn-prepared-statements.md",
+        "references/data-batch-inserts.md",
+        "references/data-n-plus-one.md",
+        "references/data-pagination.md",
+        "references/data-upsert.md",
+        "references/lock-advisory.md",
+        "references/lock-deadlock-prevention.md",
+        "references/lock-short-transactions.md",
+        "references/lock-skip-locked.md",
+        "references/monitor-explain-analyze.md",
+        "references/monitor-pg-stat-statements.md",
+        "references/monitor-vacuum-analyze.md",
+        "references/query-composite-indexes.md",
+        "references/query-covering-indexes.md",
+        "references/query-index-types.md",
+        "references/query-missing-indexes.md",
+        "references/query-partial-indexes.md",
+        "references/schema-constraints.md",
+        "references/schema-data-types.md",
+        "references/schema-foreign-key-indexes.md",
+        "references/schema-lowercase-identifiers.md",
+        "references/schema-partitioning.md",
+        "references/schema-primary-keys.md",
+        "references/security-privileges.md",
+        "references/security-rls-basics.md",
+        "references/security-rls-performance.md"
+      ],
+      "default": false
+    },
+    {
+      "name": "ponytail",
+      "source": "ponytail",
+      "directory": "skills/ponytail",
+      "category": "Engineering",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Session style, keep required evidence",
+      "review": "Static",
+      "rationale": "Prefer reuse and small changes",
+      "required": [],
+      "default": true
+    },
+    {
+      "name": "caveman",
+      "source": "caveman",
+      "directory": "skills/caveman",
+      "category": "Communication",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Standalone voice only, no aliases or proxy",
+      "review": "Static",
+      "rationale": "Offer terse technical answers",
+      "required": [],
+      "default": false
+    },
+    {
+      "name": "i-have-adhd",
+      "source": "i-have-adhd",
+      "directory": "skills/i-have-adhd",
+      "category": "Communication",
+      "providers": [
+        "copilot",
+        "codex",
+        "claude"
+      ],
+      "limitations": "Explicit choice only, no medical inference",
+      "review": "Static",
+      "rationale": "Put the next action first",
+      "required": [
+        "agents/openai.yaml"
+      ],
+      "default": false
+    }
+  ],
+  "imports": {
+    "instructions/java.md": {
+      "source": "archive",
+      "path": "instructions/java.instructions.md",
+      "lines": [
+        [
+          42,
+          50
+        ]
+      ]
+    },
+    "instructions/springboot.md": {
+      "source": "awesome-copilot",
+      "path": "instructions/springboot.instructions.md",
+      "lines": [
+        [
+          19,
+          29
+        ],
+        [
+          37,
+          42
+        ]
+      ]
+    },
+    "instructions/code-review-generic.md": {
+      "source": "awesome-copilot",
+      "path": "instructions/code-review-generic.instructions.md",
+      "lines": [
+        [
+          55,
+          58
+        ],
+        [
+          116,
+          126
+        ],
+        [
+          148,
+          158
+        ],
+        [
+          179,
+          183
+        ],
+        [
+          186,
+          187
+        ],
+        [
+          203,
+          212
+        ]
+      ]
+    },
+    "prompts/java-docs.prompt.md": {
+      "source": "archive",
+      "path": "prompts/java-docs.prompt.md"
+    },
+    "prompts/java-refactoring-extract-method.prompt.md": {
+      "source": "archive",
+      "path": "prompts/java-refactoring-extract-method.prompt.md"
+    },
+    "prompts/java-refactoring-remove-parameter.prompt.md": {
+      "source": "archive",
+      "path": "prompts/java-refactoring-remove-parameter.prompt.md"
+    },
+    "prompts/create-architectural-decision-record.prompt.md": {
+      "source": "archive",
+      "path": "prompts/create-architectural-decision-record.prompt.md"
+    }
+  },
+  "sha256": {
+    "licenses/agent-skills/LICENSE": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
+    "licenses/archive/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+    "licenses/awesome-copilot/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+    "licenses/caveman/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "licenses/caveman/LICENSE-MIT": "5eb826cd03151bcc7cce3f80d40e87733237fedfc6c36d6908aca5fd650a0bdb",
+    "licenses/caveman/NOTICE": "14a6f7ba4406a876c904dd2a167cd4f05d348cb3e53af2a3c5164b724ba7c129",
+    "licenses/i-have-adhd/LICENSE": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c",
+    "licenses/ponytail/LICENSE": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+    "licenses/superpowers/LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+    "skills/caveman/SKILL.md": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+    "skills/devops-rollout-plan/SKILL.md": "4895d403e08e9ea4cf59ef06ef843745aa5dd574a1faad83d4140c1f2554b7d4",
+    "skills/i-have-adhd/agents/openai.yaml": "2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f",
+    "skills/i-have-adhd/SKILL.md": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
+    "skills/java-debugging/references/stack-traces.md": "172c9767dc7d84948b9c53d0a9928c7fcc41b7ac5530d0c37ba75bfd2ae9c83b",
+    "skills/java-debugging/SKILL.md": "8e560a340a759da9775db0971925260407471fa1646746057fe41137568d3968",
+    "skills/java-development/references/build-and-dependencies.md": "c30c6910399d136c9369ba01f8d9d72377645ddb36d5bc71ce3665abd45e1ac4",
+    "skills/java-development/references/modern-java.md": "978e9e50cbf38338cd222a2cd7ab1ed9698d20249cbf5a4b4b448a858dc9c015",
+    "skills/java-development/references/quality-and-packaging.md": "e41c6ada76d9c2de73300604ad59f541491fa9cf9f665dc10fe55c01f02f3ae7",
+    "skills/java-development/SKILL.md": "80a0915669a4df7a3c181ff03ed8122fccc00ee2079031dbdc7d6114fbe7cf0d",
+    "skills/java-diagnostics/references/async-profiler.md": "a7fcb76172ed1316605db34dfac0edd39a13287fccb06696bd15e9a0ac2644bd",
+    "skills/java-diagnostics/references/containers.md": "64e84709eae68bdf38464324f4d302bb24c6bca22fd3d12bc9a6a8acb084327d",
+    "skills/java-diagnostics/references/gc.md": "0bbaeb02b99b623e174e419ed20f30413966f432f995155ee76de05cabe8af5c",
+    "skills/java-diagnostics/references/heap.md": "c4eccc0ecfe9d5d0229b7a4e1965bbb61c40809356ab7e4ed1af5c6621f8815e",
+    "skills/java-diagnostics/references/jcmd-basics.md": "6188008fd4b341259a1cdada1be544ee5ee3734266bffb45534b81f6b953badc",
+    "skills/java-diagnostics/references/jfr.md": "8b662c68942a2ae91b81b57cf9a2eb2d59d847d06eadf24c87df83d0fa6806ff",
+    "skills/java-diagnostics/references/native-memory.md": "36bbafcab4aff620753f699a89680209e132b447ef2414786e9d1927085fa1e1",
+    "skills/java-diagnostics/references/thread-dumps.md": "b26f6afbebfcca7b15a4e0aae1022b57fbbd68653d2cb91ea24504d8994ea183",
+    "skills/java-diagnostics/SKILL.md": "fd663676fb1d5fd86c6546052068af085a5a7e8eb2b09e15e94a103a3bce1b61",
+    "skills/java-hibernate-jpa/references/associations-and-cascade.md": "ecd761f71a823b5e4d322890479dacd5f24b5d03981d9e99db37e62e12719a14",
+    "skills/java-hibernate-jpa/references/fetching-and-n-plus-one.md": "eeb68732c92d74d5e6d5f5b9eb85cf69c0a1f1a92477fececa74ca61adf33b53",
+    "skills/java-hibernate-jpa/references/identifiers-and-entity-design.md": "859cf184a594c527bd7cc503c2b86234deac416fda33b45c966f5b451d061bbf",
+    "skills/java-hibernate-jpa/references/locking-transactions-caching.md": "c61f674d4c21b5033917b34b0eb22e2e58cb81b1ae2d31b5a56c0027347153b7",
+    "skills/java-hibernate-jpa/references/queries-pagination-batching.md": "b76117db5616a6095c3baeaf89a19a4e65a19e76453376426f3fe5513b149b41",
+    "skills/java-hibernate-jpa/references/tooling-and-versions.md": "56a1469a2e68a8604d14f050f433c8b046789bfa2c6e89f7df860d94d5d91cfc",
+    "skills/java-hibernate-jpa/SKILL.md": "249c9480cc235bfd1511acfcdd774be9f64f6e16331c99b96b6aac27e7e083bb",
+    "skills/java-junit/references/assertj-and-mockito.md": "57ba321cde1b425f9a40ecf377f395d29dce922891f6c54b22f4ccb3e76b7482",
+    "skills/java-junit/references/build-setup.md": "97193e9a1fca184a222811c0b9051f842fc8f1502bb7caa31929dbcad868e439",
+    "skills/java-junit/SKILL.md": "836790283679a14b3e1c78ff2f5f596361f4b8155077355f4afa343a4355c537",
+    "skills/java-springboot/references/aot-and-startup.md": "76ee1cb3198168337740f97e5a99b71f9e3364318d86dfe7613e8ddeff82ea09",
+    "skills/java-springboot/references/configuration.md": "8947349c7837cc4db5d27240665baa697373188f111fc54b3a4760180314e18f",
+    "skills/java-springboot/references/data.md": "c9852b164b2010f1dc1207b467fcb7399a13d2c313f23d29765145240ac071f4",
+    "skills/java-springboot/references/messaging-caching.md": "1e9749666a0eca155a47f7ad630838ace6ba9392c528da3cf80e91dbe76eea56",
+    "skills/java-springboot/references/rest-api.md": "791827b2c6b3aef3a6b32f089a3b0523ce52f976071f5bd99370673526e7cb39",
+    "skills/java-springboot/SKILL.md": "c54d94da498251d79ae4bc34fcb824d7cd66fc72ad199637f1189e1df04e01c5",
+    "skills/java-testcontainers/references/containers-and-waiting.md": "f98ab0cec8904e6a4b55b6d7539a21be4c18aab844c5947230e5d458b54224ba",
+    "skills/java-testcontainers/references/environment-ci-troubleshooting.md": "0f7e8c5972e6aa9dc80040ae99602088b163ca2f4a3f3127a39c1477cc5cb077",
+    "skills/java-testcontainers/references/lifecycle-and-reuse.md": "bcdfb4836812bdcf7ebcb889492adf944e6380be11e315db8ac2733d0eebbbbf",
+    "skills/java-testcontainers/SKILL.md": "24c1122661b2b0408770559b40fd7f847cbe83c3e82861c758bfe1cd3d24d5b9",
+    "skills/java-upgrade/references/java-11-to-17.md": "d63d4a0fc58089c2df342ecff6f76bdcb78ec116be265a4d1fd7c879af479d75",
+    "skills/java-upgrade/references/java-17-to-21.md": "24ee77f15c8ce2ba7a757b5202d19c9f6a4b3d7e9915f2a5bb4774087bb061d9",
+    "skills/java-upgrade/references/java-21-to-25.md": "2f558a84db94a9e88f879d0cedaf4538f9b9d3f89e791c5281a032e9af9e1b09",
+    "skills/java-upgrade/references/upstream-sources.md": "50b5684be6e8c820b466498ab7f5317932857f92f2168930926da50bc9fdc1fd",
+    "skills/java-upgrade/SKILL.md": "c443266cc8c77ddefbfaa12ec013c87db4647bfa76353111c994b49e50a61702",
+    "skills/ponytail/SKILL.md": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+    "skills/refactor-plan/SKILL.md": "93741df0042a15c01ae8589e72014dcf53c557c11ca1df69c29737534c312c29",
+    "skills/security-review/references/language-patterns.md": "ddfbcbb68b9d605789c85a168a274219f0ad86f5fc76b46b5332eb42f0c042b3",
+    "skills/security-review/references/report-format.md": "688ef9f2862303527314eb17a090a72d512b907a685f5d1f122d6ebd5ae66db1",
+    "skills/security-review/references/secret-patterns.md": "38f84f60021490d785f33fc70f2ce784888d2a751781a881372e6862e7e11288",
+    "skills/security-review/references/vuln-categories.md": "d06159479bd92b9dcf3a2842e09f7712f1fd297c0bc9792fe20bc3cb69188df5",
+    "skills/security-review/references/vulnerable-packages.md": "8693a6a258bad18a8a1d0925bc1eae9c744071ff37a36b8f1da83adca93608af",
+    "skills/security-review/SKILL.md": "002392d88637b89e4cbc409a0531834970937f3b57c0b448a17e04b5ca6d356c",
+    "skills/spring-boot-testing/references/assertj-basics.md": "7aef2421cde448fa8cf66b2a2fa5cddd61b695b31ebef4b4490281f7ddb91201",
+    "skills/spring-boot-testing/references/assertj-collections.md": "108c029ac107026a4f0454979fcca34fc04172e3ed2f673b68071a9fe36150e3",
+    "skills/spring-boot-testing/references/context-caching.md": "dbc938e69c086be119a02e7572b144c2849f164bed0968a2b78828ae391dd1c3",
+    "skills/spring-boot-testing/references/datajpatest.md": "86cbd8b71b34de66a87c677500ffeb8d826490bed09587110b60a9a56dfb6259",
+    "skills/spring-boot-testing/references/failsafe-integration-tests.md": "5dc80c1069bb73ebeecdd2ab9e84ed34a2a18f10713ffa8c79e58110c616732e",
+    "skills/spring-boot-testing/references/instancio.md": "b4cb670778ebb1f1747e6f20eee50d84383e49a0c880062a35a6838f6b2bb83c",
+    "skills/spring-boot-testing/references/mockitobean.md": "4c94eaab7e27274f96b13dffcbbb26ce44d06ea9e34d3d1aacf9ec6d1feed757",
+    "skills/spring-boot-testing/references/mockmvc-classic.md": "eda16b3957bf881522a5670d464d017239c9b01426e10aff955a7033a32403e8",
+    "skills/spring-boot-testing/references/mockmvc-tester.md": "db478252be94c79eb8af0e71a17f8993896c3efafd4a2b88f55877c2d8541891",
+    "skills/spring-boot-testing/references/restclienttest.md": "a15252889125344f8cf2caf0cfc873c944a80577f73ceac00060a9108b457e88",
+    "skills/spring-boot-testing/references/resttestclient.md": "e5276df7d4e6be4cf40240502612a8cd3e521aad5539d8ceb77ab0e367802d9d",
+    "skills/spring-boot-testing/references/sb4-migration.md": "fc3814b64a0956923d9921b2af0324c93bb9da520ac510529238d74919c58698",
+    "skills/spring-boot-testing/references/test-slices-overview.md": "9e8dedb51bb88ea023af889fe8c239043046f99ef9417a30f26a3032238679fd",
+    "skills/spring-boot-testing/references/testcontainers-jdbc.md": "44187397ec2e314889f56df40aa4fa972f46fa6e99f3d1f1430d34ee77235642",
+    "skills/spring-boot-testing/references/webmvctest.md": "0b33963499584253f5d8c7f9086d25fb852e173b0614683fe9073d63af444f2e",
+    "skills/spring-boot-testing/SKILL.md": "ee611fc083e16ff402fc9ab221700e851dcd48973911824471b27061ee441489",
+    "skills/spring-security/references/actuator-protection.md": "d16531a059c3c1924cf6b72636ceb03b3f802df7164a80be43cfe1d81a07119d",
+    "skills/spring-security/references/csrf-cors-sessions-headers.md": "cd8f51194cefe022463d2ebc237cf6fa9d38b5abc029d7b49f5f13d57a709c87",
+    "skills/spring-security/references/method-security.md": "8740ca7177018483f4cc10f16cad2b6773367289d405724e2c245f2d29aaab11",
+    "skills/spring-security/references/oauth2-resource-server-jwt.md": "692ea4087ae9df7a737b5b85714e65cee76dce1d3d8e60268bbb310a31fe0507",
+    "skills/spring-security/references/oidc-login-oauth2-client.md": "6091dddd3e4620a768e0b44d879ce5adfaecccf62c1ce7fe5ee76cefc0284925",
+    "skills/spring-security/references/password-encoding.md": "6b9416b860990f7d31b86c6c144de7022628b0a342540490a68e94bffa600900",
+    "skills/spring-security/references/review-checklist.md": "d211e93c91d82535e98484bba00c3d628fdb91335b2766a1a23277483a515c2f",
+    "skills/spring-security/references/testing-security.md": "a65dc3cd9b7b141e8e4eb58d0b367c3dede74751e67da609b3b7136f667e4c68",
+    "skills/spring-security/SKILL.md": "1e1fc2c56de58b83784ad218186e7ce39a2077ebe5203c84089aa492667d498f",
+    "skills/supabase-postgres-best-practices/CHANGELOG.md": "751ad110037c85d400018c9894716a04fa46357ff55c22b1169b280752e19e88",
+    "skills/supabase-postgres-best-practices/references/_contributing.md": "191e039e7d94764e6073410b513b559f9a594e0fdf0252a30c2a2986df2ab3bc",
+    "skills/supabase-postgres-best-practices/references/_sections.md": "c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5",
+    "skills/supabase-postgres-best-practices/references/_template.md": "6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2",
+    "skills/supabase-postgres-best-practices/references/advanced-full-text-search.md": "40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28",
+    "skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md": "24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106",
+    "skills/supabase-postgres-best-practices/references/conn-idle-timeout.md": "630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5",
+    "skills/supabase-postgres-best-practices/references/conn-limits.md": "11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2",
+    "skills/supabase-postgres-best-practices/references/conn-pooling.md": "88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5",
+    "skills/supabase-postgres-best-practices/references/conn-prepared-statements.md": "174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e",
+    "skills/supabase-postgres-best-practices/references/data-batch-inserts.md": "531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37",
+    "skills/supabase-postgres-best-practices/references/data-n-plus-one.md": "21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2",
+    "skills/supabase-postgres-best-practices/references/data-pagination.md": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa",
+    "skills/supabase-postgres-best-practices/references/data-upsert.md": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+    "skills/supabase-postgres-best-practices/references/lock-advisory.md": "c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab",
+    "skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347",
+    "skills/supabase-postgres-best-practices/references/lock-short-transactions.md": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602",
+    "skills/supabase-postgres-best-practices/references/lock-skip-locked.md": "6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b",
+    "skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7",
+    "skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md": "89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098",
+    "skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md": "2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a",
+    "skills/supabase-postgres-best-practices/references/query-composite-indexes.md": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554",
+    "skills/supabase-postgres-best-practices/references/query-covering-indexes.md": "daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6",
+    "skills/supabase-postgres-best-practices/references/query-index-types.md": "472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282",
+    "skills/supabase-postgres-best-practices/references/query-missing-indexes.md": "91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1",
+    "skills/supabase-postgres-best-practices/references/query-partial-indexes.md": "6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd",
+    "skills/supabase-postgres-best-practices/references/schema-constraints.md": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8",
+    "skills/supabase-postgres-best-practices/references/schema-data-types.md": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+    "skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd",
+    "skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md": "4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab",
+    "skills/supabase-postgres-best-practices/references/schema-partitioning.md": "541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90",
+    "skills/supabase-postgres-best-practices/references/schema-primary-keys.md": "3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9",
+    "skills/supabase-postgres-best-practices/references/security-privileges.md": "095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663",
+    "skills/supabase-postgres-best-practices/references/security-rls-basics.md": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096",
+    "skills/supabase-postgres-best-practices/references/security-rls-performance.md": "2e1faeca7d5746e246b1c78f9492fe2a9cfa41c4d7fa1e23c402d58fa18ea014",
+    "skills/supabase-postgres-best-practices/SKILL.md": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
+    "skills/verification-before-completion/SKILL.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "prompts/create-architectural-decision-record.prompt.md": "23180fae690071bcdcfdb177ee13aac56dcf7fe47e43744b8cdf2f9ad432d3c9",
+    "prompts/java-docs.prompt.md": "405c29e4b04dd06a6389aca11133eaccbdce7c73204aec5c21788bba3298de89",
+    "prompts/java-refactoring-extract-method.prompt.md": "0757b6142aa3b813569347b830eef4dea6bb5f092c5384187b79b107d938fea6",
+    "prompts/java-refactoring-remove-parameter.prompt.md": "42dc0612f128fd5d71f29d84fca58cd73260daec02f642b82f22f8e81c079383",
+    "instructions/code-review-generic.md": "be2894bf48088aa85be9e8d602acd125fc804e3eafe0bc200bfe87f1c76396ea",
+    "instructions/java.md": "4de4f1be8dbd43ff5b85463d3565f5194d4a62b53d00df819c37f62342649c64",
+    "instructions/springboot.md": "ad0735e42495eb2b487cecf0fddc4b81687e50cff1812c5ebfdb6d4aa9e832be"
+  }
+}
