@@ -1,6 +1,6 @@
 # Java Software Engineer AI Toolkit
 
-Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [19 skills](#skill-catalog) for Java backend development. Each package includes the same skills, Java conventions, review guidance, references and license files. Copilot also includes [four reusable prompts](#copilot-prompts).
+Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [21 skills](#skill-catalog) for Java backend development. Each package includes the same skills, Java conventions, review guidance, references and license files. Copilot also includes [four reusable prompts](#copilot-prompts).
 
 ## Quick start
 
@@ -67,6 +67,7 @@ Each skill links to its instructions in the Codex package. The Copilot and Claud
 | --- | --- |
 | [`java-hibernate-jpa`](codex/.agents/skills/java-hibernate-jpa/SKILL.md) | Reviews entity mappings and queries for issues such as N+1 selects, lazy loading failures and incorrect cascades. It also covers batching, pagination and locking. |
 | [`supabase-postgres-best-practices`](codex/.agents/skills/supabase-postgres-best-practices/SKILL.md) | Guides PostgreSQL schema design, migrations, indexing and row-level security on any host. It also helps interpret query plans and investigate slow queries or lock contention. |
+| [`redis-core`](codex/.agents/skills/redis-core/SKILL.md) | Helps choose Redis data types based on how the application reads and writes data, and design consistent key names. Try `Use redis-core to compare hashes and JSON for shopping carts and suggest keys for each tenant.` |
 
 ### Testing
 
@@ -88,6 +89,7 @@ Each skill links to its instructions in the Codex package. The Copilot and Claud
 | Skill | What it does |
 | --- | --- |
 | [`refactor-plan`](codex/.agents/skills/refactor-plan/SKILL.md) | Inspects the affected code, proposes a sequence of changes across files and waits for confirmation before editing. |
+| [`microservices-patterns`](codex/.agents/skills/microservices-patterns/SKILL.md) | Helps define service boundaries, choose between synchronous calls and events, and plan for partial failures. Try `Use microservices-patterns to plan how to extract payments from checkout and handle failed charges.` |
 | [`code-review-excellence`](codex/.agents/skills/code-review-excellence/SKILL.md) | Guides a review from the purpose of a change through its design, implementation and tests. It separates blocking issues from optional suggestions and helps explain how to address each finding. |
 | [`security-review`](codex/.agents/skills/security-review/SKILL.md) | Traces data through the application to identify potential security issues such as missing access checks, injection risks and exposed secrets. |
 | [`verification-before-completion`](codex/.agents/skills/verification-before-completion/SKILL.md) | Requires the agent to run relevant checks and inspect their output before claiming that a fix works or tests pass. |
@@ -117,6 +119,7 @@ The project instructions prefer Ponytail by default. To change the response form
 - **Missing skills in IntelliJ IDEA?** Enable GitHub Copilot, open the project root and check Copilot Chat → Settings → Customizations. Start a new chat in agent mode. If an item is missing, check the plugin version and organization settings or attach the relevant Markdown file manually. Changing the model in Copilot keeps you in Copilot.
 - **Duplicate skills?** Copilot can discover skills in other agents' directories. Check for duplicate copies under `.github/skills/`, `.agents/skills/` and `.claude/skills/`.
 - **Missing tools or references?** Copying the files requires no installer. Running checks may require a JDK, Maven, Gradle, Docker or PostgreSQL. Some Spring guides mention optional project creation and migration skills outside this collection.
+- **Using the examples in Java?** `redis-core` uses Jedis and Python. Check which data types your Redis server and client support. `microservices-patterns` uses Python examples. Adapt the patterns to your project's existing Java and Spring Boot versions.
 
 Match examples to your project's Java, Spring and test library versions. Review commands before running them and remove sensitive data from logs and stack traces before sharing.
 
@@ -129,6 +132,8 @@ See the skill documentation for [GitHub Copilot](https://docs.github.com/en/copi
 | Skill | Source |
 | --- | --- |
 | `code-review-excellence` | [Seth Hobson's developer-essentials skill](https://github.com/wshobson/agents/tree/main/plugins/developer-essentials/skills/code-review-excellence) |
+| `microservices-patterns` | [Seth Hobson's backend-development skill](https://github.com/wshobson/agents/tree/main/plugins/backend-development/skills/microservices-patterns) |
+| `redis-core` | [Redis Agent Skills](https://github.com/redis/agent-skills/tree/main/skills/redis-core) |
 | `verification-before-completion` | [Superpowers](https://github.com/obra/superpowers) |
 | `supabase-postgres-best-practices` | [Supabase Agent Skills](https://github.com/supabase/agent-skills) |
 | `ponytail` | [Dietrich Gebert](https://github.com/DietrichGebert/ponytail) |

@@ -7,6 +7,8 @@ Each provider package includes license texts under its own `toolkit/licenses/` d
 | [Awesome Copilot](https://github.com/github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74) | GitHub, Inc. and contributors | [MIT](copilot/.github/toolkit/licenses/awesome-copilot/LICENSE) |
 | [Awesome Copilot archive](https://github.com/github/awesome-copilot/tree/750dff407bae99afda14bae0e83f47824f3f7f98) | GitHub, Inc. and contributors | [MIT](copilot/.github/toolkit/licenses/archive/LICENSE) |
 | [code-review-excellence](https://github.com/wshobson/agents/tree/dcc9d9131f7005a1b21e215919c591c916f7900f/plugins/developer-essentials/skills/code-review-excellence) | Seth Hobson, 2024 | [MIT](copilot/.github/toolkit/licenses/wshobson-agents/LICENSE) |
+| [microservices-patterns](https://github.com/wshobson/agents/tree/dcc9d9131f7005a1b21e215919c591c916f7900f/plugins/backend-development/skills/microservices-patterns) | Seth Hobson, 2024 | [MIT](copilot/.github/toolkit/licenses/wshobson-agents/LICENSE) |
+| [redis-core](https://github.com/redis/agent-skills/tree/74708dab4b3f81a9845803c3f642a4f7d443af69/skills/redis-core) | Redis, Inc., 2026 | [MIT](copilot/.github/toolkit/licenses/redis-agent-skills/LICENSE) |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | [MIT](copilot/.github/toolkit/licenses/superpowers/LICENSE) |
 | [Agent Skills](https://github.com/supabase/agent-skills) | Supabase | [MIT](copilot/.github/toolkit/licenses/agent-skills/LICENSE) |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert | [MIT](copilot/.github/toolkit/licenses/ponytail/LICENSE) |
