@@ -1,0 +1,21 @@
+{
+  "servers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "requestInit": {
+        "headers": {
+          "Authorization": "Bearer YOUR_CONTEXT7_API_KEY"
+        }
+      }
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "requestInit": {
+        "headers": {
+          "Authorization": "Bearer YOUR_GITHUB_MCP_TOKEN",
+          "X-MCP-Readonly": "true"
+        }
+      }
+    }
+  }
+}

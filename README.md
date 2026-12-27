@@ -36,6 +36,37 @@ my-service/
 
 **Only need one skill?** Copy its entire directory, including any references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable license and notice files from the package's `toolkit/licenses/` directory. Copying a skill alone leaves out the shared project instructions.
 
+## Optional MCP servers
+
+[Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP. The skills and prompts work without either server.
+
+### Credentials
+
+- Get a key from the [Context7 dashboard](https://context7.com/dashboard). Set `CONTEXT7_API_KEY` in the environment that launches your client.
+- For Claude Code and Codex, set `GITHUB_MCP_TOKEN` to a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Select only the repositories you need and grant read-only permissions for Contents, Issues and Pull requests as needed.
+- Copilot CLI and VS Code use your GitHub sign-in. IntelliJ IDEA uses both token values in a private settings file as described below.
+
+Use raw token values without the `Bearer` prefix. Restart the client after setting variables. For remote workspaces, set them on the host running the client. Never commit credentials.
+
+### Install and verify
+
+Choose the configuration for your client. Merge entries into existing files and keep only one definition per server. If you use Claude Code and Copilot CLI or VS Code together, keep the shared Copilot `.mcp.json` at the project root. Add only the Claude file's `github` entry to the project's local `mcpServers` in `~/.claude.json`.
+
+| Client | Installation and authentication | Check in the client |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | Copy [claude/mcp/.mcp.json](claude/mcp/.mcp.json) to the project root. Start Claude Code with both variables set and approve the project servers. | Run `claude mcp list` or open `/mcp` to check both servers. |
+| [OpenAI Codex](https://developers.openai.com/codex/mcp/) | Copy [codex/mcp/config.toml](codex/mcp/config.toml) to `.codex/config.toml` in a trusted project or merge it into `~/.codex/config.toml`. Start Codex with both variables set. | Run `codex mcp list` to check registration and `/mcp` in Codex to inspect active servers. |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | Copy [copilot/mcp/.mcp.json](copilot/mcp/.mcp.json) to the project root. Sign in and trust the folder after review. Keep the [built-in GitHub server's default read-only tools](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-copilot-cli.md) and omit flags that enable additional GitHub tools. | Open `/mcp` and check for Context7 and one GitHub server. |
+| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | Use the same project-root [copilot/mcp/.mcp.json](copilot/mcp/.mcp.json) with the Copilot agent. Sign in and set both [built-in GitHub settings](https://code.visualstudio.com/updates/v1_107) `github.copilot.chat.githubMcpServer.readonly` and `github.copilot.chat.githubMcpServer.enabled` to `true`. | Run **MCP: List Servers** from the Command Palette and check the agent tool picker for Context7 and GitHub. |
+| [GitHub Copilot in IntelliJ IDEA](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server) | Sign in, open Copilot Chat in Agent mode and choose **Configure your MCP server → Add MCP Tools**. Merge [copilot/mcp/mcp.json](copilot/mcp/mcp.json) into the private `mcp.json` opened by the plugin. Replace `YOUR_CONTEXT7_API_KEY` and `YOUR_GITHUB_MCP_TOKEN` there with the key and read-only token. | Save, reopen the tool picker and check both servers and their tools. |
+
+The shared Copilot file adds only Context7 to avoid duplicating GitHub. The Claude Code, Codex and IntelliJ configurations request [GitHub read-only mode](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md) with `X-MCP-Readonly`. Verify that GitHub MCP exposes no write tools. This restriction applies only to MCP, leaving shell and other agent permissions unchanged.
+
+**Live verification** requires successful tool calls. Parsing a file or listing configured servers alone cannot confirm authentication. In each client, try both requests and inspect the tool results.
+
+- `Use Context7 to find the Spring Boot documentation for @SpringBootTest and cite the source.`
+- `Use GitHub MCP to list the root directory of OWNER/REPO.` Substitute a repository your account or token can read.
+
 ## Writing a task
 
 Copy the [prompt template](PROMPT_TEMPLATE.md) into your chat to describe the task, constraints and verification steps. It includes a completed Java refactoring example. Skip sections you don't need.
