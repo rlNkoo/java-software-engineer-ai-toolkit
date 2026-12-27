@@ -4,96 +4,79 @@ Each toolkit package includes project instructions, [21 skills](#skill-catalog) 
 
 ## Quick start
 
-1. Download and extract this repository or clone it with Git. Enable **Show hidden files** in your file manager so you can see folders that start with a dot.
-2. Choose **one** package below. Open its folder and copy the listed items directly into your Java project root, alongside `pom.xml`, `build.gradle` or `build.gradle.kts`.
-3. Choose your client's configuration from the package's `mcp/` folder. Follow the [MCP setup instructions](#mcp-servers) to connect Context7 and GitHub and verify both connections.
-4. Open the Java project in your agent, start a new chat and try the example for your package.
+1. Download and extract this repository or clone it with Git. Enable **Show hidden files** so you can see names starting with a dot.
+2. Open **one** provider folder below. Copy the listed contents directly into the Java project root, alongside `pom.xml`, `build.gradle` or `build.gradle.kts`. For Copilot, reserve `mcp.json` for the [one-time IntelliJ IDEA setup](#intellij-idea-one-time-setup).
+3. [Set the credentials](#credentials), then open the project root in your client. Review any trust prompts and [verify both MCP connections](#verify-connections).
 
-| Agent | Open in this repository | Copy to your project root | Example request |
-| --- | --- | --- | --- |
-| GitHub Copilot | [copilot/](copilot/) | The entire `.github/` folder | `Use java-debugging to explain this stack trace.` |
-| OpenAI Codex | [codex/](codex/) | `AGENTS.md` and the entire `.agents/` folder | `$java-junit Add tests for an empty cart in CartService.` |
-| Claude Code | [claude/](claude/) | `CLAUDE.md` and the entire `.claude/` folder | `/refactor-plan Plan how to extract pricing from CartService.` |
+| Provider folder | Copy to your Java project root | Example request |
+| --- | --- | --- |
+| [claude/](claude/) | `.claude/`, [`.mcp.json`](claude/.mcp.json), `CLAUDE.md` | `/refactor-plan Plan how to extract pricing from CartService.` |
+| [codex/](codex/) | `.agents/`, `.codex/` (including [`config.toml`](codex/.codex/config.toml)), `AGENTS.md` | `$java-junit Add tests for an empty cart in CartService.` |
+| [copilot/](copilot/) | `.github/` for all Copilot clients, plus [`.mcp.json`](copilot/.mcp.json) for CLI and VS Code | `Use java-debugging to explain this stack trace.` |
 
-**Already have agent instructions, skills or MCP settings?** Compare files before copying. Merge instructions and MCP settings, check for skills with matching names and keep unrelated files such as GitHub Actions workflows. Review the resulting diff.
-
-**Only need one skill?** Copy its entire directory, including any references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable license and notice files from the package's `toolkit/licenses/` directory. Copying a skill alone leaves out the shared project instructions.
+**Existing projects** — Compare files before copying. Merge instructions, skills and MCP settings by name. Preserve unrelated files such as GitHub Actions workflows and review the diff. Keep one definition per server. Claude Code and Copilot CLI or VS Code share the filename `.mcp.json`. If you use both, keep the Copilot file at the root and add only Claude's `github` entry to the project's local `mcpServers` in `~/.claude.json`.
 
 ### Project layout by agent
 
-Choose the layout for your agent. Each example shows the same Maven project after setup, with one sample skill. The comments identify the MCP file to use from this repository.
+Keep the paths inside each provider folder intact. For example, `codex/.codex/config.toml` becomes `my-service/.codex/config.toml`.
 
 ```text
-# GitHub Copilot
-my-service/
-├── pom.xml
-├── src/
-├── .mcp.json                         # CLI and VS Code only, from copilot/mcp/.mcp.json
-└── .github/
-    ├── copilot-instructions.md
-    ├── instructions/java.instructions.md
-    ├── prompts/java-docs.prompt.md
-    ├── skills/java-junit/SKILL.md
-    └── toolkit/
+claude/
+├── .claude/           # Rules, skills and toolkit
+├── .mcp.json          # Claude Code
+└── CLAUDE.md
 
-# GitHub Copilot in IntelliJ IDEA uses the same .github/ folder.
-# Merge copilot/mcp/mcp.json into the plugin's private mcp.json outside the project.
-
-# OpenAI Codex
-my-service/
-├── pom.xml
-├── src/
-├── AGENTS.md
+codex/
+├── .agents/           # Skills and toolkit
 ├── .codex/
-│   └── config.toml                   # From codex/mcp/config.toml
-└── .agents/
-    ├── skills/java-junit/SKILL.md
-    └── toolkit/
-        ├── java.md
-        ├── review.md
-        └── licenses/
+│   └── config.toml    # Codex
+└── AGENTS.md
 
-# Claude Code
-my-service/
-├── pom.xml
-├── src/
-├── CLAUDE.md
-├── .mcp.json                         # From claude/mcp/.mcp.json
-└── .claude/
-    ├── rules/java.md
-    ├── skills/java-junit/SKILL.md
-    └── toolkit/
+copilot/
+├── .github/           # Instructions, skills, prompts and toolkit
+├── .mcp.json          # Copilot CLI and VS Code
+└── mcp.json           # IntelliJ IDEA user settings template
 ```
 
-Each `toolkit/` folder includes `review.md` and `licenses/`. Copy the full package folders listed in the table above to include all skills, references and prompts.
+**Only need one skill?** Copy its entire directory, including references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable licenses and notices from `toolkit/licenses/`. Copying a skill alone leaves out the shared project instructions.
 
-### MCP servers
+## MCP servers
 
 [Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP.
 
-#### Credentials
+### Credentials
 
-- Get a key from the [Context7 dashboard](https://context7.com/dashboard). Set `CONTEXT7_API_KEY` in the environment that launches your client.
-- For Claude Code and Codex, set `GITHUB_MCP_TOKEN` to a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Select only the repositories you need and grant read-only permissions for Contents, Issues and Pull requests as needed.
-- Copilot CLI and VS Code use your GitHub sign-in. IntelliJ IDEA uses both token values in a private settings file as described below.
+- Get a key from the [Context7 dashboard](https://context7.com/dashboard). For Claude Code, Codex, Copilot CLI and VS Code, set `CONTEXT7_API_KEY` in the environment that launches the client.
+- For Claude Code and Codex, set `GITHUB_MCP_TOKEN` to a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Select only the repositories you need and grant read-only access to Contents, Issues and Pull requests as needed. IntelliJ IDEA uses the same kind of token in its private settings.
+- For Copilot CLI and VS Code, sign in to GitHub. Their shared `.mcp.json` adds only Context7 because both clients provide GitHub MCP.
 
-Use raw token values without the `Bearer` prefix. Restart the client after setting variables. For remote workspaces, set them on the host running the client. Never commit credentials.
+Use raw values without the `Bearer` prefix. Restart the client after setting variables. For remote workspaces, set them on the host running the client. Never put credentials in the toolkit or a project file.
 
-#### Install and verify
+### Project discovery
 
-Choose the configuration for your client. Merge entries into existing files and keep only one definition per server. If you use Claude Code and Copilot CLI or VS Code together, keep the shared Copilot `.mcp.json` at the project root. Add only the Claude file's `github` entry to the project's local `mcpServers` in `~/.claude.json`.
+The following clients discover the copied configuration automatically. No separate server registration is needed.
 
-| Client | Installation and authentication | Check in the client |
+| Client | Project file | First use and status check |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/mcp) | Copy [claude/mcp/.mcp.json](claude/mcp/.mcp.json) to the project root. Start Claude Code with both variables set and approve the project servers. | Run `claude mcp list` or open `/mcp` to check both servers. |
-| [OpenAI Codex](https://developers.openai.com/codex/mcp/) | Copy [codex/mcp/config.toml](codex/mcp/config.toml) to `.codex/config.toml` in a trusted project or merge it into `~/.codex/config.toml`. Start Codex with both variables set. | Run `codex mcp list` to check registration and `/mcp` in Codex to inspect active servers. |
-| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | Copy [copilot/mcp/.mcp.json](copilot/mcp/.mcp.json) to the project root. Sign in and trust the folder after review. Keep the [built-in GitHub server's default read-only tools](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-copilot-cli.md) and omit flags that enable additional GitHub tools. | Open `/mcp` and check for Context7 and one GitHub server. |
-| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | Use the same project-root [copilot/mcp/.mcp.json](copilot/mcp/.mcp.json) with the Copilot agent. Sign in and set both [built-in GitHub settings](https://code.visualstudio.com/updates/v1_107) `github.copilot.chat.githubMcpServer.readonly` and `github.copilot.chat.githubMcpServer.enabled` to `true`. | Run **MCP: List Servers** from the Command Palette and check the agent tool picker for Context7 and GitHub. |
-| [GitHub Copilot in IntelliJ IDEA](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server) | Sign in, open Copilot Chat in Agent mode and choose **Configure your MCP server → Add MCP Tools**. Merge [copilot/mcp/mcp.json](copilot/mcp/mcp.json) into the private `mcp.json` opened by the plugin. Replace `YOUR_CONTEXT7_API_KEY` and `YOUR_GITHUB_MCP_TOKEN` there with the key and read-only token. | Save, reopen the tool picker and check both servers and their tools. |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | `.mcp.json` | Approve the project servers after review. Run `claude mcp list` or open `/mcp`. |
+| [OpenAI Codex](https://developers.openai.com/codex/mcp/) | `.codex/config.toml` | Trust the project after review. Run `codex mcp list` and inspect active servers with `/mcp`. |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) | `.mcp.json` | Trust the repository after review. Keep the [built-in GitHub server's default read-only tools](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-copilot-cli.md). Omit flags that enable additional GitHub tools. Open `/mcp`. |
+| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | `.mcp.json` | Open the project as the workspace root and use the Copilot agent. In user settings, set both [`github.copilot.chat.githubMcpServer.readonly` and `github.copilot.chat.githubMcpServer.enabled`](https://code.visualstudio.com/updates/v1_107) to `true`. Run **MCP: List Servers** and check the agent tool picker. |
 
-The shared Copilot file adds only Context7 to avoid duplicating GitHub. The Claude Code, Codex and IntelliJ configurations request [GitHub read-only mode](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md) with `X-MCP-Readonly`. Verify that GitHub MCP exposes no write tools. This restriction applies only to MCP, leaving shell and other agent permissions unchanged.
+### IntelliJ IDEA one-time setup
 
-**Live verification** requires successful tool calls. Parsing a file or listing configured servers alone cannot confirm authentication. In each client, try both requests and inspect the tool results.
+[GitHub Copilot in IntelliJ IDEA](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server) uses a user-level `mcp.json`. Copying it into a project does not configure the plugin. Each Java project only needs the `.github/` folder.
+
+1. Sign in to Copilot, open Copilot Chat in Agent mode and select **Configure your MCP server → Add MCP Tools**.
+2. Merge the `servers` entries from [copilot/mcp.json](copilot/mcp.json) into the private file opened by the plugin. Keep unrelated entries.
+3. In that private file only, replace `YOUR_CONTEXT7_API_KEY` and `YOUR_GITHUB_MCP_TOKEN` with the Context7 key and read-only GitHub token. Leave the existing `Bearer ` prefixes in place.
+4. Save and reopen the tool picker. Check that Context7 and GitHub each appear once.
+
+### Verify connections
+
+Claude Code, Codex and IntelliJ IDEA request [GitHub read-only mode](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md) with `X-MCP-Readonly`. In every client, confirm that GitHub MCP appears once and exposes no write tools. This restriction applies only to MCP and leaves shell and other agent permissions unchanged.
+
+Parsing the files and listing servers check syntax and discovery. To verify live access, run both requests in your client and inspect the actual MCP tool calls and results.
 
 - `Use Context7 to find the Spring Boot documentation for @SpringBootTest and cite the source.`
 - `Use GitHub MCP to list the root directory of OWNER/REPO.` Substitute a repository your account or token can read.
