@@ -19,29 +19,57 @@ Each toolkit package includes project instructions, [21 skills](#skill-catalog) 
 
 **Only need one skill?** Copy its entire directory, including any references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable license and notice files from the package's `toolkit/licenses/` directory. Copying a skill alone leaves out the shared project instructions.
 
-### MCP servers
+### Project layout by agent
 
-[Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP.
-
-For example, to set up Codex in a Maven project, copy `codex/mcp/config.toml` to `.codex/config.toml`. The project then has the following layout.
+Choose the layout for your agent. Each example shows the same Maven project after setup, with one sample skill. The comments identify the MCP file to use from this repository.
 
 ```text
+# GitHub Copilot
+my-service/
+├── pom.xml
+├── src/
+├── .mcp.json                         # CLI and VS Code only, from copilot/mcp/.mcp.json
+└── .github/
+    ├── copilot-instructions.md
+    ├── instructions/java.instructions.md
+    ├── prompts/java-docs.prompt.md
+    ├── skills/java-junit/SKILL.md
+    └── toolkit/
+
+# GitHub Copilot in IntelliJ IDEA uses the same .github/ folder.
+# Merge copilot/mcp/mcp.json into the plugin's private mcp.json outside the project.
+
+# OpenAI Codex
 my-service/
 ├── pom.xml
 ├── src/
 ├── AGENTS.md
 ├── .codex/
-│   └── config.toml
+│   └── config.toml                   # From codex/mcp/config.toml
 └── .agents/
-    ├── skills/
-    │   ├── java-junit/
-    │   │   └── SKILL.md
-    │   └── ...
+    ├── skills/java-junit/SKILL.md
     └── toolkit/
         ├── java.md
         ├── review.md
         └── licenses/
+
+# Claude Code
+my-service/
+├── pom.xml
+├── src/
+├── CLAUDE.md
+├── .mcp.json                         # From claude/mcp/.mcp.json
+└── .claude/
+    ├── rules/java.md
+    ├── skills/java-junit/SKILL.md
+    └── toolkit/
 ```
+
+Each `toolkit/` folder includes `review.md` and `licenses/`. Copy the full package folders listed in the table above to include all skills, references and prompts.
+
+### MCP servers
+
+[Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP.
 
 #### Credentials
 
