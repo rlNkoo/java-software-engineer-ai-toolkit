@@ -1,12 +1,12 @@
 # Java Software Engineer AI Toolkit
 
-Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [21 skills](#skill-catalog) for Java backend development. Each package includes the same skills, Java conventions, review guidance, references and license files. Copilot also includes [four reusable prompts](#copilot-prompts).
+Each toolkit package includes project instructions, [21 skills](#skill-catalog) for Java backend development and [MCP configuration for Context7 and GitHub](#mcp-servers). GitHub Copilot, OpenAI Codex and Claude Code share the same Java conventions, review guidance, references and license files. The Copilot package also includes [four reusable prompts](#copilot-prompts).
 
 ## Quick start
 
 1. Download and extract this repository or clone it with Git. Enable **Show hidden files** in your file manager so you can see folders that start with a dot.
 2. Choose **one** package below. Open its folder and copy the listed items directly into your Java project root, alongside `pom.xml`, `build.gradle` or `build.gradle.kts`.
-3. Optionally, follow the [MCP setup instructions](#optional-mcp-servers) to connect Context7 and GitHub. Each package includes an `mcp/` folder. Choose the file for your client and leave the folder in this repository.
+3. Choose your client's configuration from the package's `mcp/` folder. Follow the [MCP setup instructions](#mcp-servers) to connect Context7 and GitHub and verify both connections.
 4. Open the Java project in your agent, start a new chat and try the example for your package.
 
 | Agent | Open in this repository | Copy to your project root | Example request |
@@ -15,9 +15,15 @@ Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [21 sk
 | OpenAI Codex | [codex/](codex/) | `AGENTS.md` and the entire `.agents/` folder | `$java-junit Add tests for an empty cart in CartService.` |
 | Claude Code | [claude/](claude/) | `CLAUDE.md` and the entire `.claude/` folder | `/refactor-plan Plan how to extract pricing from CartService.` |
 
-**Already have agent instructions or skills?** Compare files before copying. Merge instructions with your team's guidance, check for skills with matching names and keep unrelated files such as GitHub Actions workflows. Review the resulting diff.
+**Already have agent instructions, skills or MCP settings?** Compare files before copying. Merge instructions and MCP settings, check for skills with matching names and keep unrelated files such as GitHub Actions workflows. Review the resulting diff.
 
-This Maven project uses the Codex package with optional project-level MCP settings. Skip `.codex/config.toml` if you use global settings or don't need MCP.
+**Only need one skill?** Copy its entire directory, including any references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable license and notice files from the package's `toolkit/licenses/` directory. Copying a skill alone leaves out the shared project instructions.
+
+### MCP servers
+
+[Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP.
+
+For example, to set up Codex in a Maven project, copy `codex/mcp/config.toml` to `.codex/config.toml`. The project then has the following layout.
 
 ```text
 my-service/
@@ -37,29 +43,7 @@ my-service/
         └── licenses/
 ```
 
-**Only need one skill?** Copy its entire directory, including any references, into the corresponding skills folder in your project. For example, copy `claude/.claude/skills/java-junit/` to `my-service/.claude/skills/java-junit/`. Keep the applicable license and notice files from the package's `toolkit/licenses/` directory. Copying a skill alone leaves out the shared project instructions.
-
-## Optional MCP servers
-
-[Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP. The skills and prompts work without either server.
-
-### MCP files in this repository
-
-```text
-java-software-engineer-ai-toolkit/
-├── claude/
-│   └── mcp/
-│       └── .mcp.json     # Claude Code
-├── codex/
-│   └── mcp/
-│       └── config.toml   # OpenAI Codex
-└── copilot/
-    └── mcp/
-        ├── .mcp.json     # Copilot CLI and VS Code
-        └── mcp.json      # Copilot in IntelliJ IDEA
-```
-
-### Credentials
+#### Credentials
 
 - Get a key from the [Context7 dashboard](https://context7.com/dashboard). Set `CONTEXT7_API_KEY` in the environment that launches your client.
 - For Claude Code and Codex, set `GITHUB_MCP_TOKEN` to a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new). Select only the repositories you need and grant read-only permissions for Contents, Issues and Pull requests as needed.
@@ -67,7 +51,7 @@ java-software-engineer-ai-toolkit/
 
 Use raw token values without the `Bearer` prefix. Restart the client after setting variables. For remote workspaces, set them on the host running the client. Never commit credentials.
 
-### Install and verify
+#### Install and verify
 
 Choose the configuration for your client. Merge entries into existing files and keep only one definition per server. If you use Claude Code and Copilot CLI or VS Code together, keep the shared Copilot `.mcp.json` at the project root. Add only the Claude file's `github` entry to the project's local `mcpServers` in `~/.claude.json`.
 
