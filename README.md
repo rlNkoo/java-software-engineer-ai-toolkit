@@ -6,7 +6,8 @@ Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [21 sk
 
 1. Download and extract this repository or clone it with Git. Enable **Show hidden files** in your file manager so you can see folders that start with a dot.
 2. Choose **one** package below. Open its folder and copy the listed items directly into your Java project root, alongside `pom.xml`, `build.gradle` or `build.gradle.kts`.
-3. Open the Java project in your agent, start a new chat and try the example for your package.
+3. Optionally, follow the [MCP setup instructions](#optional-mcp-servers) to connect Context7 and GitHub. Each package includes an `mcp/` folder. Choose the file for your client and leave the folder in this repository.
+4. Open the Java project in your agent, start a new chat and try the example for your package.
 
 | Agent | Open in this repository | Copy to your project root | Example request |
 | --- | --- | --- | --- |
@@ -16,13 +17,15 @@ Give GitHub Copilot, OpenAI Codex or Claude Code project instructions and [21 sk
 
 **Already have agent instructions or skills?** Compare files before copying. Merge instructions with your team's guidance, check for skills with matching names and keep unrelated files such as GitHub Actions workflows. Review the resulting diff.
 
-For example, after copying the Codex package into a Maven project, you should see the following layout.
+This Maven project uses the Codex package with optional project-level MCP settings. Skip `.codex/config.toml` if you use global settings or don't need MCP.
 
 ```text
 my-service/
 ├── pom.xml
 ├── src/
 ├── AGENTS.md
+├── .codex/
+│   └── config.toml
 └── .agents/
     ├── skills/
     │   ├── java-junit/
@@ -39,6 +42,22 @@ my-service/
 ## Optional MCP servers
 
 [Context7 MCP](https://github.com/upstash/context7) looks up current library documentation. The [official GitHub MCP Server](https://github.com/github/github-mcp-server) reads repository files, issues and pull requests. Both use remote HTTP. The skills and prompts work without either server.
+
+### MCP files in this repository
+
+```text
+java-software-engineer-ai-toolkit/
+├── claude/
+│   └── mcp/
+│       └── .mcp.json     # Claude Code
+├── codex/
+│   └── mcp/
+│       └── config.toml   # OpenAI Codex
+└── copilot/
+    └── mcp/
+        ├── .mcp.json     # Copilot CLI and VS Code
+        └── mcp.json      # Copilot in IntelliJ IDEA
+```
 
 ### Credentials
 
