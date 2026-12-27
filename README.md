@@ -16,7 +16,7 @@ Each toolkit package includes project instructions, [21 skills](#skill-catalog) 
 
 **Existing projects** — Compare files before copying. Merge instructions, skills and MCP settings by name. Preserve unrelated files such as GitHub Actions workflows and review the diff. Keep one definition per server. Claude Code and Copilot CLI or VS Code share the filename `.mcp.json`. If you use both, keep the Copilot file at the root and add only Claude's `github` entry to the project's local `mcpServers` in `~/.claude.json`.
 
-### Project layout by agent
+### Project layout
 
 Keep the paths inside each provider folder intact. For example, `codex/.codex/config.toml` becomes `my-service/.codex/config.toml`.
 
